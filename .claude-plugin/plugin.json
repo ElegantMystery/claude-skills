@@ -1,7 +1,11 @@
 {
-  "name": "ai-meal-generator",
-  "description": "AI-powered meal planning, recipe generation, and nutritional guidance",
+  "name": "claude-skills",
+  "description": "Collection of Claude Code skills including meal planning and Notion todo sync",
   "author": {
     "name": "ysh"
-  }
+  },
+  "skills": [
+    "ai-meal-generator",
+    "fetch-todos-on-startup"
+  ]
 }
