@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Recipe",
+  "description": "Schema for structured recipe data",
+  "type": "object",
+  "required": ["name", "ingredients", "instructions", "servings"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the recipe"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the dish"
+    },
+    "cuisine": {
+      "type": "string",
+      "description": "Cuisine type (e.g., Italian, Mexican, Asian)"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["breakfast", "lunch", "dinner", "snack", "dessert", "beverage"]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"]
+    },
+    "prepTime": {
+      "type": "integer",
+      "description": "Preparation time in minutes"
+    },
+    "cookTime": {
+      "type": "integer",
+      "description": "Cooking time in minutes"
+    },
+    "totalTime": {
+      "type": "integer",
+      "description": "Total time in minutes"
+    },
+    "servings": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "amount"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "enum": ["tsp", "tbsp", "cup", "oz", "lb", "g", "kg", "ml", "l", "piece", "clove", "slice", "pinch", "to taste"]
+          },
+          "preparation": {
+            "type": "string",
+            "description": "How to prepare the ingredient (e.g., diced, minced)"
+          },
+          "optional": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "description"],
+        "properties": {
+          "step": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Duration in minutes"
+          },
+          "tip": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nutrition": {
+      "type": "object",
+      "description": "Nutritional information per serving",
+      "properties": {
+        "calories": { "type": "integer" },
+        "protein": { "type": "number", "description": "Grams" },
+        "carbohydrates": { "type": "number", "description": "Grams" },
+        "fat": { "type": "number", "description": "Grams" },
+        "fiber": { "type": "number", "description": "Grams" },
+        "sugar": { "type": "number", "description": "Grams" },
+        "sodium": { "type": "number", "description": "Milligrams" }
+      }
+    },
+    "dietaryInfo": {
+      "type": "object",
+      "properties": {
+        "vegetarian": { "type": "boolean" },
+        "vegan": { "type": "boolean" },
+        "glutenFree": { "type": "boolean" },
+        "dairyFree": { "type": "boolean" },
+        "nutFree": { "type": "boolean" },
+        "lowCarb": { "type": "boolean" },
+        "keto": { "type": "boolean" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "storage": {
+      "type": "object",
+      "properties": {
+        "refrigerator": { "type": "string", "description": "How long it keeps in fridge" },
+        "freezer": { "type": "string", "description": "How long it keeps in freezer" },
+        "instructions": { "type": "string" }
+      }
+    },
+    "tips": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "variations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
