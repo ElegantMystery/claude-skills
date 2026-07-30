@@ -1,11 +1,12 @@
 {
   "name": "claude-skills",
-  "description": "Collection of Claude Code skills including meal planning and Notion todo sync",
+  "description": "Collection of Claude Code skills including meal planning, Notion todo sync, and a Notion reading list",
   "author": {
     "name": "ysh"
   },
   "skills": [
     "ai-meal-generator",
-    "fetch-todos-on-startup"
+    "fetch-todos-on-startup",
+    "notion-reading-list"
   ]
 }
